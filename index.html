@@ -8,8 +8,7 @@
     <meta property="og:title" content="Ardellia - Professional Video Production">
     <meta name="twitter:site" content="@ardelliaprod">
     <meta name="google-site-verification" content="1teCUYi0Hw9fELQULDi9Q9B7eNtbHz8Y48Q0YrbIV3U">
-    
-    <!-- WebSite Schema Markup -->
+
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -25,14 +24,13 @@
     }
     </script>
 
-    <!-- Organization Schema -->
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
         "@type": "Organization",
         "name": "Ardellia Studio",
         "url": "https://ardellia.netlify.app",
-        "logo": "https://lh3.googleusercontent.com/d1aawM2QWCLa1ONqjaFKFSDtGSpU7CTn",
+        "logo": "https://lh3.googleusercontent.com/d/1aawM2QW_CLa1ONqjaFKFSDtGSp_U7CTn",
         "founder": {
             "@type": "Person",
             "name": "Fabien Gailledrat"
@@ -47,596 +45,292 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="icon" type="image/x-icon" href="https://lh3.googleusercontent.com/d/1azWHajm-d2B7yT7Vs464AliDoyginsDn">
-    
-    <!-- FONTS + GLOBAL STYLES START -->
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Signika:wght@300;400;600;700&display=swap">
+
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Signika:wght@300;400;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
     <style>
-        * {
-            box-sizing: border-box;
+        * { box-sizing: border-box; }
+
+        :root {
+            --ink: #14140f;
+            --paper: #FBF7EF;
+            --accent: #FF4B2B;
+            --accent2: #2B59FF;
+            --lime: #C8FF4D;
         }
-        
+
         body {
             font-family: 'Signika', sans-serif;
             scroll-behavior: smooth;
-            background: radial-gradient(circle at center, #101841 0%, #000000 100%);
-            color: #F2F2F2;
+            background: var(--paper);
+            color: var(--ink);
             overflow-x: hidden;
         }
-        
-        h1, h2, h3 {
-            font-family: 'Signika', sans-serif;
+
+        h1, h2, h3, .display {
+            font-family: 'Space Grotesk', sans-serif;
             font-weight: 700;
-            letter-spacing: 1px;
+            letter-spacing: -0.02em;
+            line-height: 1;
         }
-        
+
         .text-thin { font-weight: 300; }
         .text-regular { font-weight: 400; }
         .text-bold { font-weight: 700; }
-        
-        /* Animated gradient text */
-        .gradient-text {
-            background: linear-gradient(90deg, #3b82f6, #8b5cf6, #3b82f6);
-            background-size: 200% auto;
-            -webkit-background-clip: text;
-            background-clip: text;
+
+        /* Big outlined number */
+        .num-tag {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 7rem;
+            line-height: 1;
+            -webkit-text-stroke: 2px var(--ink);
             color: transparent;
-            animation: gradient-shift 3s ease infinite;
+            opacity: 0.15;
         }
-        
-        @keyframes gradient-shift {
-            0% { background-position: 0% center; }
-            50% { background-position: 100% center; }
-            100% { background-position: 0% center; }
+
+        /* Marquee ticker */
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            animation: marquee 22s linear infinite;
         }
-        
-        /* Enhanced card hover effects */
-        .testimonial-card {
-            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            position: relative;
-            overflow: hidden;
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
         }
-        
-        .testimonial-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
-            transition: left 0.5s ease;
-        }
-        
-        .testimonial-card:hover::before {
-            left: 100%;
-        }
-        
-        .testimonial-card:hover {
-            transform: translateY(-12px) scale(1.02);
-            box-shadow: 0 20px 40px rgba(59, 130, 246, 0.2), 0 0 30px rgba(59, 130, 246, 0.1);
-        }
-        
-        /* Social icon animations */
-        .social-icon {
-            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            position: relative;
-            overflow: hidden;
-        }
-        
-        .social-icon::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            height: 0;
-            background: rgba(255,255,255,0.2);
-            transition: height 0.3s ease;
-        }
-        
-        .social-icon:hover::after {
-            height: 100%;
-        }
-        
-        .social-icon:hover {
-            transform: scale(1.08) translateY(-2px);
-            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.3);
-        }
-        
-        /* Enhanced section divider */
-        .section-divider {
-            height: 2px;
-            background: linear-gradient(90deg, 
-                transparent 0%, 
-                rgba(59, 130, 246, 0.4) 20%, 
-                rgba(139, 92, 246, 0.4) 50%, 
-                rgba(59, 130, 246, 0.4) 80%, 
-                transparent 100%);
-            position: relative;
-        }
-        
-        .section-divider::after {
-            content: '';
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 8px;
-            height: 8px;
-            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
-            border-radius: 50%;
-            box-shadow: 0 0 15px rgba(59, 130, 246, 0.6);
-        }
-        
-        /* Floating animation for hero image */
-        @keyframes float {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-15px); }
-        }
-        
-        .floating-element {
-            animation: float 4s ease-in-out infinite;
-        }
-        
-        /* Glow effect for buttons */
-        .glow-button {
-            position: relative;
-            overflow: hidden;
-            transition: all 0.3s ease;
-        }
-        
-        .glow-button::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
-            transition: left 0.5s ease;
-        }
-        
-        .glow-button:hover::before {
-            left: 100%;
-        }
-        
-        .glow-button:hover {
-            box-shadow: 0 0 30px rgba(59, 130, 246, 0.6), 0 0 60px rgba(59, 130, 246, 0.3);
-            transform: translateY(-2px);
-        }
-        
-        /* Scroll reveal animation */
-        .reveal {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        }
-        
-        .reveal.active {
-            opacity: 1;
-            transform: translateY(0);
-        }
-        
-        /* Staggered reveal delays */
-        .reveal-delay-1 { transition-delay: 0.1s; }
-        .reveal-delay-2 { transition-delay: 0.2s; }
-        .reveal-delay-3 { transition-delay: 0.3s; }
-        .reveal-delay-4 { transition-delay: 0.4s; }
-        .reveal-delay-5 { transition-delay: 0.5s; }
-        
-        /* Enhanced nav link hover */
+
+        /* Chip nav */
         nav a {
             position: relative;
-            transition: color 0.3s ease;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 500;
         }
-        
-        nav a::after {
-            content: '';
-            position: absolute;
-            bottom: -4px;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: linear-gradient(90deg, #3b82f6, #8b5cf6);
-            transition: width 0.3s ease;
+        nav a.chip {
+            border: 2px solid var(--ink);
+            transition: all 0.25s ease;
         }
-        
-        nav a:hover::after {
-            width: 100%;
+        nav a.chip:hover {
+            background: var(--ink);
+            color: var(--paper);
         }
-        
-        nav a:hover {
-            color: #3b82f6;
-            text-shadow: 0 0 10px rgba(59, 130, 246, 0.5);
+
+        /* Card tilt on hover */
+        .tilt-card {
+            transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.35s ease;
         }
-        
-        /* Video card enhancements */
-        .video-card {
-            transition: all 0.4s ease;
+        .tilt-card:hover {
+            transform: rotate(-1deg) translateY(-8px);
+            box-shadow: 10px 14px 0 var(--ink);
         }
-        
-        .video-card:hover {
-            transform: scale(1.02);
-            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+
+        /* Hard-shadow buttons (neubrutalist) */
+        .hard-btn {
+            border: 2px solid var(--ink);
+            box-shadow: 6px 6px 0 var(--ink);
+            transition: all 0.2s ease;
         }
-        
-        /* Play button pulse animation */
-        @keyframes pulse-glow {
-            0%, 100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.4); }
-            50% { box-shadow: 0 0 0 20px rgba(255, 255, 255, 0); }
+        .hard-btn:hover {
+            box-shadow: 2px 2px 0 var(--ink);
+            transform: translate(4px, 4px);
         }
-        
+
+        /* Video frame accent border */
+        .video-frame {
+            border: 3px solid var(--ink);
+            box-shadow: 12px 12px 0 rgba(43, 89, 255, 0.25);
+        }
+
         .play-button {
             animation: pulse-glow 2s ease-in-out infinite;
         }
-        
-        /* LinkedIn/Instagram card enhancements */
-        .content-card {
-            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            border: 1px solid rgba(255, 255, 255, 0.05);
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(20,20,15,0.25); }
+            50% { box-shadow: 0 0 0 18px rgba(20,20,15,0); }
         }
-        
-        .content-card:hover {
-            transform: translateY(-8px);
-            border-color: rgba(59, 130, 246, 0.3);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3), 0 0 30px rgba(59, 130, 246, 0.1);
-        }
-        
-        /* Contact section glow */
-        .contact-glow {
-            position: relative;
-        }
-        
-        .contact-glow::before {
-            content: '';
-            position: absolute;
-            top: -2px;
-            left: -2px;
-            right: -2px;
-            bottom: -2px;
-            background: linear-gradient(45deg, #3b82f6, #8b5cf6, #3b82f6, #8b5cf6);
-            background-size: 400% 400%;
-            border-radius: 18px;
-            z-index: -1;
-            animation: gradient-rotate 4s ease infinite;
-            opacity: 0.6;
-        }
-        
-        @keyframes gradient-rotate {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
-        
-        /* Arrow icon animation */
-        .arrow-icon {
-            transition: transform 0.3s ease;
-        }
-        
-        li:hover .arrow-icon {
-            transform: translateX(5px);
-        }
-        
-        /* Hero background glow */
-        .hero-glow {
-            position: absolute;
-            width: 600px;
-            height: 600px;
-            background: radial-gradient(circle, rgba(59, 130, 246, 0.15) 0%, transparent 70%);
-            border-radius: 50%;
-            pointer-events: none;
-            animation: glow-pulse 6s ease-in-out infinite;
-        }
-        
-        @keyframes glow-pulse {
-            0%, 100% { transform: scale(1); opacity: 0.5; }
-            50% { transform: scale(1.1); opacity: 0.8; }
-        }
-        
-        /* Smooth backdrop blur for nav */
-        .nav-blur {
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-        }
-        
-        /* Icon color transitions */
-        .icon-blue { color: #3b82f6; transition: all 0.3s ease; }
-        .icon-purple { color: #8b5cf6; transition: all 0.3s ease; }
-        .icon-green { color: #10b981; transition: all 0.3 ease; }
-        .icon-yellow { color: #f59e0b; transition: all 0.3s ease; }
-        
-        .testimonial-card:hover .icon-blue { 
-            color: #60a5fa; 
-            text-shadow: 0 0 15px rgba(59, 130, 246, 0.6);
-            transform: scale(1.1);
-        }
-        .testimonial-card:hover .icon-purple { 
-            color: #a78bfa; 
-            text-shadow: 0 0 15px rgba(139, 92, 246, 0.6);
-            transform: scale(1.1);
-        }
-        .testimonial-card:hover .icon-green { 
-            color: #34d399; 
-            text-shadow: 0 0 15px rgba(16, 185, 129, 0.6);
-            transform: scale(1.1);
-        }
-        .testimonial-card:hover .icon-yellow { 
-            color: #fbbf24; 
-            text-shadow: 0 0 15px rgba(245, 158, 11, 0.6);
-            transform: scale(1.1);
-        }
-        
-        /* Fullscreen button enhancement */
-        .fullscreen-btn {
-            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        }
-        
-        .fullscreen-btn:hover {
-            transform: scale(1.1);
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
-        }
-        
-        /* Mobile menu animation */
-        #mobile-menu {
-            transition: all 0.3s ease;
-        }
-        
-        #mobile-menu:not(.hidden) {
-            animation: slideDown 0.3s ease;
-        }
-        
+
+        .fullscreen-btn { transition: all 0.2s ease; }
+        .fullscreen-btn:hover { transform: scale(1.08); }
+
+        #mobile-menu { transition: all 0.3s ease; }
+        #mobile-menu:not(.hidden) { animation: slideDown 0.3s ease; }
         @keyframes slideDown {
             from { opacity: 0; transform: translateY(-10px); }
             to { opacity: 1; transform: translateY(0); }
         }
-        
-        /* Logo hover effect */
-        .logo-hover {
-            transition: all 0.3s ease;
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: all 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275);
         }
-        
-        .logo-hover:hover {
-            filter: drop-shadow(0 0 10px rgba(59, 130, 246, 0.5));
-            transform: scale(1.02);
-        }
-        
-        /* Section title underline animation */
-        .section-title {
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        .reveal-delay-1 { transition-delay: 0.05s; }
+        .reveal-delay-2 { transition-delay: 0.15s; }
+        .reveal-delay-3 { transition-delay: 0.25s; }
+        .reveal-delay-4 { transition-delay: 0.35s; }
+        .reveal-delay-5 { transition-delay: 0.45s; }
+
+        .insta-mask {
             position: relative;
-            display: inline-block;
-        }
-        
-        .section-title::after {
-            content: '';
-            position: absolute;
-            bottom: -8px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 60px;
-            height: 3px;
-            background: linear-gradient(90deg, #3b82f6, #8b5cf6);
-            border-radius: 2px;
-        }
-        
-        /* Typing effect for tagline */
-        .typing-container {
+            width: 100%;
+            height: 410px;
             overflow: hidden;
+            border-radius: 4px;
         }
-        
-        /* Footer enhancement */
-        footer {
-            position: relative;
-        }
-        
-        footer::before {
-            content: '';
+        .insta-mask-inner {
             position: absolute;
-            top: 0;
+            top: -60px;
             left: 0;
-            right: 0;
-            height: 1px;
-            background: linear-gradient(90deg, transparent, rgba(59, 130, 246, 0.3), transparent);
+            width: 100%;
+            transform: scale(1.04);
+            transform-origin: top center;
+        }
+        .insta-mask-inner blockquote,
+        .insta-mask-inner iframe {
+            width: 100% !important;
+            max-width: none !important;
+        }
+
+        .scroller {
+            display: flex;
+            gap: 1.5rem;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            padding-bottom: 1rem;
+        }
+        .scroller > * { scroll-snap-align: start; flex-shrink: 0; }
+        .scroller::-webkit-scrollbar { height: 6px; }
+        .scroller::-webkit-scrollbar-thumb { background: var(--ink); border-radius: 4px; }
+
+        .footer-cta {
+            background: var(--ink);
+            color: var(--paper);
+        }
+
+        .dotted-line {
+            border-top: 2px dashed rgba(20,20,15,0.25);
         }
     </style>
-    <!-- FONTS + GLOBAL STYLES END -->
 <base target="_self">
 </head>
 
-
-
-
-
-
-
-
-
-
-
-
-
-
 <body>
 
-
-
 <!-- NAV START -->
-
-<nav class="fixed w-full bg-[#0a0f2e]/90 nav-blur z-50 shadow-lg border-b border-gray-800/50">
+<nav class="fixed w-full bg-[#FBF7EF]/95 backdrop-blur-sm z-50 border-b-2 border-[#14140f]">
   <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
-   <a href="#hero" class="text-xl font-bold flex items-center logo-hover">
-  <img src="https://lh3.googleusercontent.com/d/1aawM2QW_CLa1ONqjaFKFSDtGSp_U7CTn" alt="Ardellia" class="h-8" loading="lazy">
-</a>
+   <a href="#hero" class="text-xl font-bold flex items-center">
+      <img src="https://lh3.googleusercontent.com/d/1aawM2QW_CLa1ONqjaFKFSDtGSp_U7CTn" alt="Ardellia" class="h-8" loading="lazy">
+   </a>
 
-<!-- Desktop nav -->
-<div class="hidden md:flex space-x-8" id="desktop-nav">
-  <a href="#hero" class="hover:text-cyan-400 transition">About</a>
-  <a href="#projects" class="hover:text-cyan-400 transition">Portfolio</a>
-  <a href="#linkedin" class="hover:text-cyan-400 transition">LinkedIn</a>
-  <a href="#instagram" class="hover:text-cyan-400 transition">Instagram</a>
-  <a href="#values" class="hover:text-cyan-400 transition">Approach</a>
-  <a href="#contact" class="hover:text-cyan-400 transition">Contact</a>
-</div>
-
-<!-- Mobile button -->
-<button id="mobile-toggle" class="md:hidden focus:outline-none hover:text-blue-500 transition">
-  <i class="fas fa-bars text-xl"></i>
-</button>
-  </div>
-</nav>
-
-<!-- NAV END -->
-
-
-  
-  
-  
-  
-  
-  
-  
-
-<!-- MOBILE MENU -->
-<div id="mobile-menu" class="md:hidden fixed top-16 right-0 left-0 bg-[#0a0f2e]/95 backdrop-blur-sm border-t border-gray-800 hidden z-40">
-  <div class="flex flex-col px-6 py-4 space-y-4 text-right">
-    <a href="#hero" class="hover:text-cyan-400 transition">About</a>
-    <a href="#projects" class="hover:text-cyan-400 transition">Portfolio</a>
-    <a href="#linkedin" class="hover:text-cyan-400 transition">LinkedIn</a>
-    <a href="#instagram" class="hover:text-cyan-400 transition">Instagram</a>
-    <a href="#values" class="hover:text-cyan-400 transition">Approach</a>
-    <a href="#contact" class="hover:text-cyan-400 transition">Contact</a>
-  </div>
-</div>
-
-
-
-
-
-
-
-  
-  
-  
-  
-
-<!-- ### HERO START ### -->
-<section id="hero" class="pt-32 pb-20 px-6 max-w-6xl mx-auto relative">
-  <!-- Background glow effect -->
-  <div class="hero-glow -top-20 -left-20"></div>
-  
-  <div class="flex flex-col md:flex-row items-center">
-
-    <!-- IMAGE LEFT -->
-    <div class="md:w-1/2 flex justify-center mb-12 md:mb-0 reveal">
-      <div class="relative floating-element">
-        <div
-          class="w-64 h-64 md:w-80 md:h-80 bg-gradient-to-r from-[#3b82f6] to-[#2563eb] rounded-2xl opacity-20 absolute -z-10 top-6 left-6 blur-xl">
-        </div>
-        <div
-          class="w-64 h-64 md:w-80 md:h-80 bg-gray-200 rounded-2xl overflow-hidden shadow-2xl">
-          <img
-            src="https://lh3.googleusercontent.com/d/1Y39asZ5sn0eXUgZ3Yhn-EPuL6z2CEedl"
-            alt="Fabien Gailledrat"
-            class="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
-            loading="lazy">
-        </div>
-      </div>
+    <div class="hidden md:flex space-x-3" id="desktop-nav">
+      <a href="#hero" class="chip px-4 py-1.5 rounded-full text-sm">About</a>
+      <a href="#projects" class="chip px-4 py-1.5 rounded-full text-sm">Portfolio</a>
+      <a href="#linkedin" class="chip px-4 py-1.5 rounded-full text-sm">LinkedIn</a>
+      <a href="#instagram" class="chip px-4 py-1.5 rounded-full text-sm">Instagram</a>
+      <a href="#values" class="chip px-4 py-1.5 rounded-full text-sm">Approach</a>
+      <a href="#contact" class="chip px-4 py-1.5 rounded-full text-sm bg-[#14140f] text-[#FBF7EF] bg-[#14140f]">Contact</a>
     </div>
 
-    <!-- TEXT RIGHT -->
-    <div class="md:w-1/2">
-      <!-- Big Ardellia logo -->
-      <div class="mb-6 reveal reveal-delay-1">
-        <img
-          src="https://lh3.googleusercontent.com/d/1aawM2QW_CLa1ONqjaFKFSDtGSp_U7CTn"
-          alt="Ardellia"
-          class="h-32 md:h-40 logo-hover"
-          loading="lazy">
+    <button id="mobile-toggle" class="md:hidden focus:outline-none">
+      <i class="fas fa-bars text-xl"></i>
+    </button>
+  </div>
+</nav>
+<!-- NAV END -->
+
+<!-- MOBILE MENU -->
+<div id="mobile-menu" class="md:hidden fixed top-16 right-0 left-0 bg-[#FBF7EF] border-t-2 border-[#14140f] hidden z-40">
+  <div class="flex flex-col px-6 py-4 space-y-3 text-right">
+    <a href="#hero" class="font-medium">About</a>
+    <a href="#projects" class="font-medium">Portfolio</a>
+    <a href="#linkedin" class="font-medium">LinkedIn</a>
+    <a href="#instagram" class="font-medium">Instagram</a>
+    <a href="#values" class="font-medium">Approach</a>
+    <a href="#contact" class="font-medium">Contact</a>
+  </div>
+</div>
+
+
+<!-- ### HERO START ### -->
+<section id="hero" class="pt-32 pb-16 px-6 max-w-6xl mx-auto relative">
+
+  <div class="flex flex-col md:flex-row items-center gap-12">
+
+    <div class="md:w-1/2 order-2 md:order-1 reveal">
+      <p class="uppercase text-sm tracking-widest text-[#FF4B2B] font-bold mb-3">Video Production Studio</p>
+      <h1 class="display text-5xl md:text-6xl mb-6">
+        We make videos<br>that get <span class="italic" style="-webkit-text-stroke: 0; color: #FF4B2B;">watched.</span>
+      </h1>
+
+      <div class="grid grid-cols-2 gap-4 mb-8 max-w-md">
+        <div class="border-2 border-[#14140f] rounded-lg p-3 reveal reveal-delay-1">
+          <p class="text-2xl font-bold">2017</p>
+          <p class="text-xs uppercase tracking-wide">Founded by Fabien Gailledrat</p>
+        </div>
+        <div class="border-2 border-[#14140f] rounded-lg p-3 reveal reveal-delay-2">
+          <p class="text-2xl font-bold">25+ yrs</p>
+          <p class="text-xs uppercase tracking-wide">Delivering video content</p>
+        </div>
+        <div class="border-2 border-[#14140f] rounded-lg p-3 reveal reveal-delay-3">
+          <p class="text-2xl font-bold">Paris &amp; SEA</p>
+          <p class="text-xs uppercase tracking-wide">Shooting locations</p>
+        </div>
+        <div class="border-2 border-[#14140f] rounded-lg p-3 reveal reveal-delay-4">
+          <p class="text-2xl font-bold">Global</p>
+          <p class="text-xs uppercase tracking-wide">Remote editing worldwide</p>
+        </div>
       </div>
 
-      <!-- Bullet points with arrows -->
-      <ul class="text-gray-300 text-thin space-y-4 mb-8 list-none">
-        <li class="flex items-start reveal reveal-delay-2">
-          <svg class="w-5 h-5 text-[#3b82f6] mr-3 flex-shrink-0 mt-0.5 arrow-icon"
-               fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                  d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
-          </svg>
-          Created by Fabien Gailledrat in 2017
-        </li>
-        <li class="flex items-start reveal reveal-delay-2">
-          <svg class="w-5 h-5 text-[#3b82f6] mr-3 flex-shrink-0 mt-0.5 arrow-icon"
-               fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                  d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
-          </svg>
-          Video Production &amp; Post-Production Specialist
-        </li>
-        <li class="flex items-start reveal reveal-delay-3">
-          <svg class="w-5 h-5 text-[#3b82f6] mr-3 flex-shrink-0 mt-0.5 arrow-icon"
-               fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                  d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
-          </svg>
-          25+ years delivering video content for TV programs, brands, organisations,
-          associations, artists...
-        </li>
-        <li class="flex items-start reveal reveal-delay-3">
-          <svg class="w-5 h-5 text-[#3b82f6] mr-3 flex-shrink-0 mt-0.5 arrow-icon"
-               fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                  d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
-          </svg>
-          Shooting in Paris and Southeast Asia
-        </li>
-        <li class="flex items-start reveal reveal-delay-4">
-          <svg class="w-5 h-5 text-[#3b82f6] mr-3 flex-shrink-0 mt-0.5 arrow-icon"
-               fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                  d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
-          </svg>
-          Editing worldwide
-        </li>
-      </ul>
-
-      <a
-        href="#contact"
-        class="glow-button bg-gradient-to-r from-[#3b82f6] to-[#2563eb] text-white px-8 py-3 rounded-full font-medium hover:shadow-lg transition-all duration-300 inline-block text-bold reveal reveal-delay-5">
+      <a href="#contact" class="hard-btn bg-[#C8FF4D] text-[#14140f] px-8 py-3 rounded-full font-bold inline-block reveal reveal-delay-5">
         Need a video ?
       </a>
     </div>
+
+    <div class="md:w-1/2 order-1 md:order-2 flex justify-center reveal">
+      <div class="relative">
+        <div class="absolute -top-4 -left-4 w-full h-full border-2 border-[#14140f] rounded-2xl"></div>
+        <div class="w-64 h-64 md:w-80 md:h-80 rounded-2xl overflow-hidden border-2 border-[#14140f] relative z-10">
+          <img src="https://lh3.googleusercontent.com/d/1Y39asZ5sn0eXUgZ3Yhn-EPuL6z2CEedl" alt="Fabien Gailledrat" class="w-full h-full object-cover" loading="lazy">
+        </div>
+        <div class="absolute -bottom-6 -right-6 bg-[#FF4B2B] text-white rounded-full w-24 h-24 flex items-center justify-center text-center text-xs font-bold uppercase leading-tight rotate-12 z-20 border-2 border-[#14140f]">
+          Video &amp; Post-Prod Specialist
+        </div>
+      </div>
+    </div>
+
   </div>
 </section>
-
-    <div class="section-divider my-16 max-w-6xl mx-auto reveal"></div>
-
-
-
 <!-- ### HERO END ### -->
 
-
-
-
-
-
-
-
+<!-- MARQUEE STRIP -->
+<div class="border-t-2 border-b-2 border-[#14140f] bg-[#14140f] py-3 overflow-hidden">
+  <div class="marquee-track text-[#FBF7EF] text-[#FBF7EF] display text-xl uppercase tracking-widest">
+    <span class="px-6">Corporate Communication</span><span class="px-6">•</span>
+    <span class="px-6">Real Life Stories</span><span class="px-6">•</span>
+    <span class="px-6">Social Media Content</span><span class="px-6">•</span>
+    <span class="px-6">Controlled Cost — Maximum Impression</span><span class="px-6">•</span>
+    <span class="px-6">Corporate Communication</span><span class="px-6">•</span>
+    <span class="px-6">Real Life Stories</span><span class="px-6">•</span>
+    <span class="px-6">Social Media Content</span><span class="px-6">•</span>
+    <span class="px-6">Controlled Cost — Maximum Impression</span><span class="px-6">•</span>
+  </div>
+</div>
 
 
 <!-- PROJECTS START -->
-
-
 <section id="projects" class="py-16 px-6 max-w-6xl mx-auto">
-  <div class="space-y-16">
-    <h2 class="text-4xl md:text-5xl text-center tracking-wide section-title reveal">Projects</h2>
+  <div class="space-y-20">
+    <h2 class="display text-4xl md:text-5xl text-center reveal">Selected Projects</h2>
 
-
-
-    <!-- 1. Corporate Communication -->
-    <div class="flex flex-col md:flex-row items-center justify-between gap-8 reveal">
-      <h2 class="text-4xl md:text-5xl tracking-wide md:w-1/2">Corporate Communication</h2>
-      <div class="w-full md:w-1/2 relative video-card">
-        <div class="relative w-full aspect-video rounded-lg shadow-lg overflow-hidden" id="corporate-video-wrapper">
-          <!-- Vimeo iframe -->
+    
+    <div class="flex flex-col md:flex-row  items-center gap-8 reveal">
+      <div class="md:w-1/2 flex items-center gap-4">
+        <span class="num-tag">01</span>
+        <h2 class="text-3xl md:text-4xl display">Corporate Communication</h2>
+      </div>
+      <div class="w-full md:w-1/2 relative">
+        <div class="relative w-full aspect-video video-frame rounded-lg overflow-hidden bg-white" id="corporate-video-wrapper">
           <iframe
             id="corporate-video-iframe"
             class="absolute inset-0 w-full h-full"
@@ -646,25 +340,22 @@
             allowfullscreen>
           </iframe>
 
-          <!-- Thumbnail overlay -->
           <div
             id="corporate-video-thumb"
-            class="absolute inset-0 w-full h-full bg-cover bg-center cursor-pointer flex items-center justify-center bg-black bg-opacity-40 hover:bg-opacity-60 transition-all duration-300 rounded-lg z-10"
+            class="absolute inset-0 w-full h-full bg-cover bg-center cursor-pointer flex items-center justify-center bg-black bg-opacity-30 hover:bg-opacity-50 transition-all duration-300 rounded-lg z-10"
             style="background-image: url('https://lh3.googleusercontent.com/d/1CX13zsNztyhib32nWdJSGOIwa0RoUwu7')">
-            <!-- Play icon -->
-            <div class="play-button w-24 h-24 bg-white bg-opacity-90 rounded-full flex items-center justify-center shadow-2xl hover:scale-110 transition-transform duration-200">
-              <svg class="w-12 h-12 ml-2 text-black fill-currentColor" viewBox="0 0 24 24">
+            <div class="play-button w-20 h-20 bg-[#C8FF4D] border-2 border-[#14140f] rounded-full flex items-center justify-center hover:scale-110 transition-transform duration-200">
+              <svg class="w-10 h-10 ml-1 text-black fill-currentColor" viewBox="0 0 24 24">
                 <path d="M8 5v14l11-7z"></path>
               </svg>
             </div>
           </div>
 
-          <!-- FULLSCREEN BUTTON - Top right corner -->
           <button
             id="corporate-fullscreen-btn"
-            class="fullscreen-btn absolute top-4 right-4 z-20 w-14 h-14 bg-white shadow-2xl hover:shadow-3xl rounded-2xl flex items-center justify-center hover:bg-gray-50 active:scale-95 transition-all duration-200 border-2 border-white"
+            class="fullscreen-btn absolute top-4 right-4 z-20 w-12 h-12 bg-white border-2 border-[#14140f] rounded-full flex items-center justify-center hover:bg-gray-50 active:scale-95 transition-all duration-200"
             title="Fullscreen">
-            <svg class="w-6 h-6 text-gray-900" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <svg class="w-5 h-5 text-gray-900" viewBox="0 0 24 24" fill="none" stroke="currentColor">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"
                     d="M4 9V5a1 1 0 0 1 1-1h4M20 9V5a1 1 0 0 0-1-1h-4M4 15v4a1 1 0 0 0 1 1h4M20 15v4a1 1 0 0 1-1 1h-4">
               </path>
@@ -674,18 +365,14 @@
       </div>
     </div>
 
-
-
-
-
-
-
-    <!-- 2. Real Life Stories -->
-    <div class="flex flex-col md:flex-row items-center justify-between gap-8 reveal">
-      <h2 class="text-4xl md:text-5xl tracking-wide md:w-1/2">Real Life Stories</h2>
-      <div class="w-full md:w-1/2 relative video-card">
-        <div class="relative w-full aspect-video rounded-lg shadow-lg overflow-hidden" id="brand-video-wrapper">
-          <!-- Vimeo iframe -->
+    
+    <div class="flex flex-col md:flex-row md:flex-row-reverse items-center gap-8 reveal">
+      <div class="md:w-1/2 flex items-center gap-4">
+        <span class="num-tag">02</span>
+        <h2 class="text-3xl md:text-4xl display">Real Life Stories</h2>
+      </div>
+      <div class="w-full md:w-1/2 relative">
+        <div class="relative w-full aspect-video video-frame rounded-lg overflow-hidden bg-white" id="brand-video-wrapper">
           <iframe
             id="brand-video-iframe"
             class="absolute inset-0 w-full h-full"
@@ -695,25 +382,22 @@
             allowfullscreen>
           </iframe>
 
-          <!-- Thumbnail overlay -->
           <div
             id="brand-video-thumb"
-            class="absolute inset-0 w-full h-full bg-cover bg-center cursor-pointer flex items-center justify-center bg-black bg-opacity-40 hover:bg-opacity-60 transition-all duration-300 rounded-lg z-10"
+            class="absolute inset-0 w-full h-full bg-cover bg-center cursor-pointer flex items-center justify-center bg-black bg-opacity-30 hover:bg-opacity-50 transition-all duration-300 rounded-lg z-10"
             style="background-image: url('https://lh3.googleusercontent.com/d/18u3jU288FM8iGrBseFV0Tt0oj-1Dzdd_')">
-            <!-- Play icon -->
-            <div class="play-button w-24 h-24 bg-white bg-opacity-90 rounded-full flex items-center justify-center shadow-2xl hover:scale-110 transition-transform duration-200">
-              <svg class="w-12 h-12 ml-2 text-black fill-currentColor" viewBox="0 0 24 24">
+            <div class="play-button w-20 h-20 bg-[#C8FF4D] border-2 border-[#14140f] rounded-full flex items-center justify-center hover:scale-110 transition-transform duration-200">
+              <svg class="w-10 h-10 ml-1 text-black fill-currentColor" viewBox="0 0 24 24">
                 <path d="M8 5v14l11-7z"></path>
               </svg>
             </div>
           </div>
 
-          <!-- FULLSCREEN BUTTON - Top right corner -->
           <button
             id="brand-fullscreen-btn"
-            class="fullscreen-btn absolute top-4 right-4 z-20 w-14 h-14 bg-white shadow-2xl hover:shadow-3xl rounded-2xl flex items-center justify-center hover:bg-gray-50 active:scale-95 transition-all duration-200 border-2 border-white"
+            class="fullscreen-btn absolute top-4 right-4 z-20 w-12 h-12 bg-white border-2 border-[#14140f] rounded-full flex items-center justify-center hover:bg-gray-50 active:scale-95 transition-all duration-200"
             title="Fullscreen">
-            <svg class="w-6 h-6 text-gray-900" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <svg class="w-5 h-5 text-gray-900" viewBox="0 0 24 24" fill="none" stroke="currentColor">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"
                     d="M4 9V5a1 1 0 0 1 1-1h4M20 9V5a1 1 0 0 0-1-1h-4M4 15v4a1 1 0 0 0 1 1h4M20 15v4a1 1 0 0 1-1 1h-4">
               </path>
@@ -723,46 +407,39 @@
       </div>
     </div>
 
-
-
-
-
-
-
-
-    <!-- 3. Social Media Content -->
-    <div class="flex flex-col md:flex-row items-center justify-between gap-8 reveal">
-      <h2 class="text-4xl md:text-5xl tracking-wide md:w-1/2">Social Media Content</h2>
-      <div class="w-full md:w-1/2 relative video-card">
-        <div class="relative w-full aspect-video rounded-lg shadow-lg overflow-hidden" id="social-video-wrapper">
-          <!-- Vimeo iframe -->
+    
+    <div class="flex flex-col md:flex-row  items-center gap-8 reveal">
+      <div class="md:w-1/2 flex items-center gap-4">
+        <span class="num-tag">03</span>
+        <h2 class="text-3xl md:text-4xl display">Social Media Content</h2>
+      </div>
+      <div class="w-full md:w-1/2 relative">
+        <div class="relative w-full aspect-video video-frame rounded-lg overflow-hidden bg-white" id="social-video-wrapper">
           <iframe
             id="social-video-iframe"
             class="absolute inset-0 w-full h-full"
             src="https://player.vimeo.com/video/1117351717?autoplay=0"
             frameborder="0"
+            allow="autoplay; fullscreen; picture-in-picture"
             allowfullscreen>
           </iframe>
 
-          <!-- Thumbnail overlay -->
           <div
             id="social-video-thumb"
-            class="absolute inset-0 w-full h-full bg-cover bg-center cursor-pointer flex items-center justify-center bg-black bg-opacity-40 hover:bg-opacity-60 transition-all duration-300 rounded-lg z-10"
+            class="absolute inset-0 w-full h-full bg-cover bg-center cursor-pointer flex items-center justify-center bg-black bg-opacity-30 hover:bg-opacity-50 transition-all duration-300 rounded-lg z-10"
             style="background-image: url('https://lh3.googleusercontent.com/d/1qUf_QG_549-KMC5mUJ5x9E1hT9nvbDm1')">
-            <!-- Play icon -->
-            <div class="play-button w-24 h-24 bg-white bg-opacity-90 rounded-full flex items-center justify-center shadow-2xl hover:scale-110 transition-transform duration-200">
-              <svg class="w-12 h-12 ml-2 text-black fill-currentColor" viewBox="0 0 24 24">
+            <div class="play-button w-20 h-20 bg-[#C8FF4D] border-2 border-[#14140f] rounded-full flex items-center justify-center hover:scale-110 transition-transform duration-200">
+              <svg class="w-10 h-10 ml-1 text-black fill-currentColor" viewBox="0 0 24 24">
                 <path d="M8 5v14l11-7z"></path>
               </svg>
             </div>
           </div>
 
-          <!-- FULLSCREEN BUTTON - Top right corner -->
           <button
             id="social-fullscreen-btn"
-            class="fullscreen-btn absolute top-4 right-4 z-20 w-14 h-14 bg-white shadow-2xl hover:shadow-3xl rounded-2xl flex items-center justify-center hover:bg-gray-50 active:scale-95 transition-all duration-200 border-2 border-white"
+            class="fullscreen-btn absolute top-4 right-4 z-20 w-12 h-12 bg-white border-2 border-[#14140f] rounded-full flex items-center justify-center hover:bg-gray-50 active:scale-95 transition-all duration-200"
             title="Fullscreen">
-            <svg class="w-6 h-6 text-gray-900" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <svg class="w-5 h-5 text-gray-900" viewBox="0 0 24 24" fill="none" stroke="currentColor">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"
                     d="M4 9V5a1 1 0 0 1 1-1h4M20 9V5a1 1 0 0 0-1-1h-4M4 15v4a1 1 0 0 0 1 1h4M20 15v4a1 1 0 0 1-1 1h-4">
               </path>
@@ -772,174 +449,114 @@
       </div>
     </div>
 
-    <div class="text-center max-w-4xl mx-auto reveal">
-      <p class="text-xl md:text-2xl tracking-wide text-gray-300 leading-tight">
-        Ardellia Prod offers a <span class="text-bold gradient-text">"Controlled cost - Maximum impression"</span>
+
+    <div class="text-center max-w-3xl mx-auto reveal border-2 border-dashed border-[#14140f] rounded-2xl p-8">
+      <p class="text-xl md:text-2xl display">
+        Ardellia Prod offers a <span class="bg-[#C8FF4D] px-2">"Controlled cost — Maximum impression"</span>
       </p>
     </div>
   </div>
 </section>
-    <div class="section-divider my-16 max-w-6xl mx-auto reveal"></div>
-
-
 <!-- PROJECTS END -->
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 <!-- LINKEDIN START -->
 <section id="linkedin" class="py-16 px-6 max-w-6xl mx-auto">
-  <h2 class="text-4xl md:text-5xl text-center tracking-wide section-title reveal">LinkedIn Highlights</h2>
-  <p class="text-sm text-gray-300 text-center mt-6 mb-10 reveal">Many of the videos we produce at Ardellia are shared on LinkedIn. Here are a few of the latest examples.</p>
-  
-  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-    <!-- 1 -->
-    <div class="content-card bg-white/10 backdrop-blur-sm rounded-2xl p-6 hover:bg-white/20 transition-all duration-300 reveal reveal-delay-1">
-      <div class="rounded-xl overflow-hidden shadow-xl mb-4">
-        <iframe src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7401616926050840576?compact=1" 
-                height="300" width="504" frameborder="0" allowfullscreen="" 
-                title="Credit Agricole CIB recruitment campaign" 
-                class="w-full border-0" style="height: 300px;"></iframe>
-      </div>
-      <p class="text-sm text-gray-300">Credit Agricole CIB recruitment campaign</p>
-    </div>
-    
-    <!-- 2 -->
-    <div class="content-card bg-white/10 backdrop-blur-sm rounded-2xl p-6 hover:bg-white/20 transition-all duration-300 reveal reveal-delay-2">
-      <div class="rounded-xl overflow-hidden shadow-xl mb-4">
-        <iframe src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7303807731931533314?compact=1" 
-                height="300" width="504" frameborder="0" allowfullscreen="" 
-                title="Credit Agricole Payment Services – Women in Tech" 
-                class="w-full border-0" style="height: 300px;"></iframe>
-      </div>
-      <p class="text-sm text-gray-300">Credit Agricole Payment Services – Women in Tech / 8 March</p>
-    </div>
-    
-    <!-- 3 -->
-    <div class="content-card bg-white/10 backdrop-blur-sm rounded-2xl p-6 hover:bg-white/20 transition-all duration-300 reveal reveal-delay-3">
-      <div class="rounded-xl overflow-hidden shadow-xl mb-4">
-        <iframe src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7344323980805193729?compact=1" 
-                height="300" width="504" frameborder="0" allowfullscreen="" 
-                title="Fluides Service – internal FAT with customer" 
-                class="w-full border-0" style="height: 300px;"></iframe>
-      </div>
-      <p class="text-sm text-gray-300">Fluides Service – internal FAT with customer</p>
-    </div>
-    
-    <!-- 4 -->
-    <div class="content-card bg-white/10 backdrop-blur-sm rounded-2xl p-6 hover:bg-white/20 transition-all duration-300 reveal reveal-delay-1">
-      <div class="rounded-xl overflow-hidden shadow-xl mb-4">
-        <iframe src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7104371375737331712?compact=1" 
-                height="300" width="504" frameborder="0" allowfullscreen="" 
-                title="Credit Agricole CIB – HR alternance campaign" 
-                class="w-full border-0" style="height: 300px;"></iframe>
-      </div>
-      <p class="text-sm text-gray-300">Credit Agricole CIB – HR alternance campaign</p>
-    </div>
-    
-    <!-- 5 -->
-    <div class="content-card bg-white/10 backdrop-blur-sm rounded-2xl p-6 hover:bg-white/20 transition-all duration-300 reveal reveal-delay-2">
-      <div class="rounded-xl overflow-hidden shadow-xl mb-4">
-        <iframe src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7376538290742784001?compact=1" 
-                height="300" width="504" frameborder="0" allowfullscreen="" 
-                title="Orano & CEA – innovation highlight" 
-                class="w-full border-0" style="height: 300px;"></iframe>
-      </div>
-      <p class="text-sm text-gray-300">Orano & CEA – innovation highlight</p>
-    </div>
-    
-    <!-- 6 -->
-    <div class="content-card bg-white/10 backdrop-blur-sm rounded-2xl p-6 hover:bg-white/20 transition-all duration-300 reveal reveal-delay-3">
-      <div class="rounded-xl overflow-hidden shadow-xl mb-4">
-        <iframe src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7243828327067648000?compact=1" 
-                height="300" width="504" frameborder="0" allowfullscreen="" 
-                title="Interview & tutorial – Fabien Gailledrat" 
-                class="w-full border-0" style="height: 300px;"></iframe>
-      </div>
-      <p class="text-sm text-gray-300">Interview & tutorial – Fabien Gailledrat</p>
-    </div>
+  <div class="flex items-center gap-4 mb-2 justify-center reveal">
+    <h2 class="display text-4xl md:text-5xl text-center">LinkedIn Highlights</h2>
   </div>
-  
+  <p class="text-sm text-center mt-4 mb-10 reveal max-w-xl mx-auto">Many of the videos we produce at Ardellia are shared on LinkedIn. Here are a few of the latest examples.</p>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+    
+    <div class="tilt-card bg-white border-2 border-[#14140f] rounded-2xl p-5 reveal reveal-delay-1">
+      <div class="rounded-lg overflow-hidden mb-4 border border-gray-200">
+        <iframe src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7401616926050840576?compact=1"
+                height="300" width="504" frameborder="0" allowfullscreen=""
+                title="Credit Agricole CIB recruitment campaign"
+                class="w-full border-0" style="height: 300px;"></iframe>
+      </div>
+      <p class="text-sm font-medium">Credit Agricole CIB recruitment campaign</p>
+    </div>
+
+    <div class="tilt-card bg-white border-2 border-[#14140f] rounded-2xl p-5 reveal reveal-delay-2">
+      <div class="rounded-lg overflow-hidden mb-4 border border-gray-200">
+        <iframe src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7303807731931533314?compact=1"
+                height="300" width="504" frameborder="0" allowfullscreen=""
+                title="Credit Agricole Payment Services – Women in Tech"
+                class="w-full border-0" style="height: 300px;"></iframe>
+      </div>
+      <p class="text-sm font-medium">Credit Agricole Payment Services – Women in Tech</p>
+    </div>
+
+    <div class="tilt-card bg-white border-2 border-[#14140f] rounded-2xl p-5 reveal reveal-delay-3">
+      <div class="rounded-lg overflow-hidden mb-4 border border-gray-200">
+        <iframe src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7344323980805193729?compact=1"
+                height="300" width="504" frameborder="0" allowfullscreen=""
+                title="Fluides Service – internal FAT with customer"
+                class="w-full border-0" style="height: 300px;"></iframe>
+      </div>
+      <p class="text-sm font-medium">Fluides Service – internal FAT with customer</p>
+    </div>
+
+    <div class="tilt-card bg-white border-2 border-[#14140f] rounded-2xl p-5 reveal reveal-delay-1">
+      <div class="rounded-lg overflow-hidden mb-4 border border-gray-200">
+        <iframe src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7104371375737331712?compact=1"
+                height="300" width="504" frameborder="0" allowfullscreen=""
+                title="Credit Agricole CIB – HR alternance campaign"
+                class="w-full border-0" style="height: 300px;"></iframe>
+      </div>
+      <p class="text-sm font-medium">Credit Agricole CIB – HR alternance campaign</p>
+    </div>
+
+    <div class="tilt-card bg-white border-2 border-[#14140f] rounded-2xl p-5 reveal reveal-delay-2">
+      <div class="rounded-lg overflow-hidden mb-4 border border-gray-200">
+        <iframe src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7376538290742784001?compact=1"
+                height="300" width="504" frameborder="0" allowfullscreen=""
+                title="Orano & CEA – innovation highlight"
+                class="w-full border-0" style="height: 300px;"></iframe>
+      </div>
+      <p class="text-sm font-medium">Orano & CEA – innovation highlight</p>
+    </div>
+
+    <div class="tilt-card bg-white border-2 border-[#14140f] rounded-2xl p-5 reveal reveal-delay-3">
+      <div class="rounded-lg overflow-hidden mb-4 border border-gray-200">
+        <iframe src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7243828327067648000?compact=1"
+                height="300" width="504" frameborder="0" allowfullscreen=""
+                title="Interview & tutorial – Fabien Gailledrat"
+                class="w-full border-0" style="height: 300px;"></iframe>
+      </div>
+      <p class="text-sm font-medium">Interview & tutorial – Fabien Gailledrat</p>
+    </div>
+
+  </div>
+
   <div class="text-center mt-12 reveal">
-    <p class="text-xl text-gray-300 mb-2">
-      More projects on 
-      <a href="https://www.linkedin.com/in/fabien-gailledrat/recent-activity/all/" 
-         class="text-[#3b82f6] hover:text-white transition hover:underline" 
+    <p class="text-lg">
+      More projects on
+      <a href="https://www.linkedin.com/in/fabien-gailledrat/recent-activity/all/"
+         class="underline font-bold hover:text-[#FF4B2B] transition"
          target="_blank" rel="noopener">
          LinkedIn
       </a>
     </p>
   </div>
 </section>
-      <div class="section-divider my-16 max-w-6xl mx-auto reveal"></div>
-
 <!-- LINKEDIN END -->
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 <!-- INSTAGRAM START -->
 <section id="instagram" class="py-16 px-6 max-w-6xl mx-auto">
-  <h2 class="text-4xl md:text-5xl text-center tracking-wide section-title reveal">Instagram Reels</h2>
-  <p class="text-sm text-gray-300 text-center mt-6 mb-10 reveal">
+  <h2 class="display text-4xl md:text-5xl text-center reveal">Instagram Reels</h2>
+  <p class="text-sm text-center mt-4 mb-10 reveal max-w-xl mx-auto">
     My other videos are usually published on Instagram. Here are a few selected reels from
-    <a href="https://www.instagram.com/ardelliaprod" class="text-[#3b82f6] hover:text-white transition hover:underline">@ardelliaprod</a>.
+    <a href="https://www.instagram.com/ardelliaprod" class="underline font-bold hover:text-[#FF4B2B] transition">@ardelliaprod</a>.
   </p>
 
-  <style>
-    .insta-mask {
-      position: relative;
-      width: 100%;
-      height: 410px;      /* visible window */
-      overflow: hidden;
-      border-radius: 16px;
-    }
-    .insta-mask-inner {
-      position: absolute;
-      top: -60px;        /* shift to hide header/footer */
-      left: 0;
-      width: 100%;
-      transform: scale(1.04);
-      transform-origin: top center;
-    }
-    .insta-mask-inner blockquote,
-    .insta-mask-inner iframe {
-      width: 100% !important;
-      max-width: none !important;
-    }
-  </style>
-
   <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-    <!-- Reel 1 -->
-    <div class="content-card bg-white/10 backdrop-blur-sm rounded-2xl p-4 hover:bg-white/20 transition-all duration-300 reveal reveal-delay-1">
-      <div class="insta-mask shadow-xl">
+    
+    <div class="tilt-card bg-white border-2 border-[#14140f] rounded-2xl p-3 reveal reveal-delay-1">
+      <div class="insta-mask">
         <div class="insta-mask-inner">
           <blockquote class="instagram-media"
             data-instgrm-permalink="https://www.instagram.com/reel/DQ3lCZWkXnq/?utm_source=ig_embed&utm_campaign=loading"
@@ -948,9 +565,8 @@
       </div>
     </div>
 
-    <!-- Reel 2 -->
-    <div class="content-card bg-white/10 backdrop-blur-sm rounded-2xl p-4 hover:bg-white/20 transition-all duration-300 reveal reveal-delay-2">
-      <div class="insta-mask shadow-xl">
+    <div class="tilt-card bg-white border-2 border-[#14140f] rounded-2xl p-3 reveal reveal-delay-2">
+      <div class="insta-mask">
         <div class="insta-mask-inner">
           <blockquote class="instagram-media"
             data-instgrm-permalink="https://www.instagram.com/reel/DJGiBAqTaf3/?utm_source=ig_embed&utm_campaign=loading"
@@ -959,9 +575,8 @@
       </div>
     </div>
 
-    <!-- Reel 3 -->
-    <div class="content-card bg-white/10 backdrop-blur-sm rounded-2xl p-4 hover:bg-white/20 transition-all duration-300 reveal reveal-delay-3">
-      <div class="insta-mask shadow-xl">
+    <div class="tilt-card bg-white border-2 border-[#14140f] rounded-2xl p-3 reveal reveal-delay-3">
+      <div class="insta-mask">
         <div class="insta-mask-inner">
           <blockquote class="instagram-media"
             data-instgrm-permalink="https://www.instagram.com/reel/DCgfI95vgH8/?utm_source=ig_embed&utm_campaign=loading"
@@ -970,9 +585,8 @@
       </div>
     </div>
 
-    <!-- Reel 4 -->
-    <div class="content-card bg-white/10 backdrop-blur-sm rounded-2xl p-4 hover:bg-white/20 transition-all duration-300 reveal reveal-delay-1">
-      <div class="insta-mask shadow-xl">
+    <div class="tilt-card bg-white border-2 border-[#14140f] rounded-2xl p-3 reveal reveal-delay-1">
+      <div class="insta-mask">
         <div class="insta-mask-inner">
           <blockquote class="instagram-media"
             data-instgrm-permalink="https://www.instagram.com/reel/DB3EFK8SeSa/?utm_source=ig_embed&utm_campaign=loading"
@@ -981,150 +595,116 @@
       </div>
     </div>
 
-    <!-- Reel 5 -->
-    <div class="content-card bg-white/10 backdrop-blur-sm rounded-2xl p-4 hover:bg-white/20 transition-all duration-300 reveal reveal-delay-2">
-      <div class="insta-mask shadow-xl">
+    <div class="tilt-card bg-white border-2 border-[#14140f] rounded-2xl p-3 reveal reveal-delay-2">
+      <div class="insta-mask">
         <div class="insta-mask-inner">
           <blockquote class="instagram-media"
-            data-instgrm-permalink="https://www.instagram.com/reel/DQTOZI4E-7R/?utm_source=ig_embed&utm_campaign=loading"
+            data-instgrm-permalink="https://www.instagram.com/reel/DZ2Iq_2MSic/?utm_source=ig_embed&utm_campaign=loading"
             data-instgrm-version="14"></blockquote>
         </div>
       </div>
     </div>
 
-    <!-- Reel 6 -->
-
-
-  <div class="content-card bg-white/10 backdrop-blur-sm rounded-2xl p-4 hover:bg-white/20 transition-all duration-300 reveal reveal-delay-3">
-<div class="insta-mask shadow-xl">
+    <div class="tilt-card bg-white border-2 border-[#14140f] rounded-2xl p-3 reveal reveal-delay-3">
+      <div class="insta-mask">
         <div class="insta-mask-inner">
-    <blockquote class="instagram-media" 
-      data-instgrm-permalink="https://www.instagram.com/reel/C_ZT_OryVNJ/?utm_source=ig_embed&utm_campaign=loading" 
-      data-instgrm-version="14">
-    </blockquote>
+          <blockquote class="instagram-media"
+            data-instgrm-permalink="https://www.instagram.com/reel/C_ZT_OryVNJ/?utm_source=ig_embed&utm_campaign=loading"
+            data-instgrm-version="14"></blockquote>
+        </div>
+      </div>
+    </div>
+
   </div>
-</div>
-  <!-- Instagram script once -->
   <script async src="https://www.instagram.com/embed.js"></script>
 
   <div class="text-center mt-10 reveal">
-    <p class="text-xl text-gray-300">
+    <p class="text-lg">
       See the full feed on
-      <a href="https://www.instagram.com/ardelliaprod" class="text-[#3b82f6] hover:text-white transition hover:underline">Instagram</a>
+      <a href="https://www.instagram.com/ardelliaprod" class="underline font-bold hover:text-[#FF4B2B] transition">Instagram</a>
     </p>
   </div>
 </section>
-        <div class="section-divider my-16 max-w-6xl mx-auto reveal"></div>
-
 <!-- INSTAGRAM END -->
 
 
-
-
-
-
-
-
-
-
-
-
-
-
 <!-- ### VALUES START ### -->
+<section id="values" class="py-16 px-6 max-w-6xl mx-auto">
+    <h2 class="display text-4xl md:text-5xl mb-12 text-center reveal">My Production Approach</h2>
 
-<section id="values" class="py-16 px-16 max-w-6xl mx-auto">
-    <h2 class="text-4xl md:text-5xl mb-12 text-center tracking-wide section-title reveal">
-        MY PRODUCTION APPROACH
-    </h2>
-    
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-        <div class="testimonial-card bg-white p-8 rounded-xl shadow-md reveal reveal-delay-1">
-            <div class="mb-4">
-                <i class="fas fa-dollar-sign text-3xl icon-blue"></i>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="tilt-card bg-white border-2 border-[#14140f] p-6 rounded-2xl reveal reveal-delay-1">
+            <div class="mb-4 w-12 h-12 rounded-full bg-[#C8FF4D] border-2 border-[#14140f] flex items-center justify-center">
+                <i class="fas fa-dollar-sign text-lg"></i>
             </div>
-            <h3 class="text-xl font-bold mb-3 text-[#0a0f2e]">Budget Efficiency</h3>
-            <p class="text-gray-600 mb-4">Maximum production value within your budget constraints. Even in one day, we can create a very good-looking video</p>
-            
+            <h3 class="text-xl font-bold mb-3 display">Budget Efficiency</h3>
+            <p class="text-gray-700">Maximum production value within your budget constraints. Even in one day, we can create a very good-looking video</p>
         </div>
-        
-        <div class="testimonial-card bg-white p-8 rounded-xl shadow-md reveal reveal-delay-2">
-            <div class="mb-4">
-                <i class="fas fa-lightbulb text-3xl icon-purple"></i>
+
+        <div class="tilt-card bg-white border-2 border-[#14140f] p-6 rounded-2xl reveal reveal-delay-2">
+            <div class="mb-4 w-12 h-12 rounded-full bg-[#2B59FF] border-2 border-[#14140f] flex items-center justify-center">
+                <i class="fas fa-lightbulb text-lg text-white"></i>
             </div>
-            <h3 class="text-xl font-bold mb-3 tracking-tight text-[#0a0f2e]">Latest Techniques and Trends</h3>
-            <p class="text-gray-600 mb-4">The tools we have at our disposal have always been evolving. <br>
-              Do I consider working with AI? 
+            <h3 class="text-xl font-bold mb-3 display">Latest Techniques and Trends</h3>
+            <p class="text-gray-700">The tools we have at our disposal have always been evolving. <br>
+              Do I consider working with AI?
               I already do! I try to always stay ahead of the curve.</p>
-           
         </div>
-        
-        <div class="testimonial-card bg-white p-8 rounded-xl shadow-md reveal reveal-delay-3">
-            <div class="mb-4">
-                <i class="fas fa-chart-line text-3xl icon-green"></i>
+
+        <div class="tilt-card bg-white border-2 border-[#14140f] p-6 rounded-2xl reveal reveal-delay-3">
+            <div class="mb-4 w-12 h-12 rounded-full bg-[#FF4B2B] border-2 border-[#14140f] flex items-center justify-center">
+                <i class="fas fa-chart-line text-lg text-white"></i>
             </div>
-            <h3 class="text-xl font-bold mb-3 text-[#0a0f2e]">Performance-Driven</h3>
-            <p class="text-gray-600 mb-4">Our single goal: unleash a storm of likes.</p>
+            <h3 class="text-xl font-bold mb-3 display">Performance-Driven</h3>
+            <p class="text-gray-700">Our single goal: unleash a storm of likes.</p>
         </div>
-        
-        <div class="testimonial-card bg-white p-8 rounded-xl shadow-md reveal reveal-delay-4">
-            <div class="mb-4">
-                <i class="fas fa-laugh-beam text-3xl icon-yellow"></i>
+
+        <div class="tilt-card bg-white border-2 border-[#14140f] p-6 rounded-2xl reveal reveal-delay-4">
+            <div class="mb-4 w-12 h-12 rounded-full bg-[#FBBF24] border-2 border-[#14140f] flex items-center justify-center">
+                <i class="fas fa-laugh-beam text-lg"></i>
             </div>
-            <h3 class="text-xl font-bold mb-3 text-[#0a0f2e]">Passion Project</h3>
-            <p class="text-gray-600 mb-4">Video production is my craft and calling. Every project I take on gets all of my focus, energy, and heart.</p>
+            <h3 class="text-xl font-bold mb-3 display">Passion Project</h3>
+            <p class="text-gray-700">Video production is my craft and calling. Every project I take on gets all of my focus, energy, and heart.</p>
         </div>
     </div>
 </section>
-
 <!-- ### VALUES END ### -->
 
+<!-- ### CONTACT START ### -->
+<section id="contact" class="py-16 px-6 max-w-6xl mx-auto">
+    <div class="footer-cta rounded-2xl p-8 md:p-12 border-2 border-[#14140f] reveal">
+        <h2 class="display text-4xl md:text-5xl mb-6">Ready to create?</h2>
+        <p class="text-lg mb-8 max-w-2xl opacity-90">
+            Professional video production with global reach. Paris-based team. Bangkok operations.
+            Remote editing worldwide. Fast turnaround, premium results.
+        </p>
 
-
-
-
-
-
-
-
-
-
-
-
-    <!-- ### CONTACT START ### -->
-    <section id="contact" class="py-16 px-6 max-w-6xl mx-auto">
-        <div class="contact-glow bg-gradient-to-r from-[#3b82f6] to-[#2563eb] rounded-2xl p-8 md:p-12 text-white reveal">
-            <h2 class="text-4xl md:text-5xl mb-6 tracking-wide">READY TO CREATE?</h2>
-            <p class="text-lg mb-8 max-w-2xl">
-                Professional video production with global reach. Paris-based team. Bangkok operations. 
-                Remote editing worldwide. Fast turnaround, premium results.
-            </p>
-            
-            <div class="flex flex-wrap gap-4 mb-8">
-                <a href="https://www.linkedin.com/in/fabien-gailledrat/" class="bg-white/10 backdrop-blur-sm px-6 py-3 rounded-full flex items-center social-icon hover:bg-white/20">
-                    <i class="fab fa-linkedin-in mr-2"></i> LinkedIn
-                </a>
-                <a href="https://www.instagram.com/ardelliaprod/reels/" class="bg-white/10 backdrop-blur-sm px-6 py-3 rounded-full flex items-center social-icon hover:bg-white/20">
-                    <i class="fab fa-instagram mr-2"></i> Instagram
-                </a>
-                <a href="mailto:ardelliaprod@gmail.com" class="bg-white/10 backdrop-blur-sm px-6 py-3 rounded-full flex items-center social-icon hover:bg-white/20">
-                    <i class="fas fa-envelope mr-2"></i> Email
-                </a>
-            </div>
-            
-            <div class="pt-6 mt-6 border-t border-white/20">
-                <p class="text-xl font-bold mt-2">Fabien Gailledrat</p>
-                <p class="text-sm opacity-90 mt-2">Ardellia Prod</p>
-            </div>
+        <div class="flex flex-wrap gap-4 mb-8">
+            <a href="https://www.linkedin.com/in/fabien-gailledrat/" class="hard-btn bg-[#2B59FF] text-white px-6 py-3 rounded-full flex items-center">
+                <i class="fab fa-linkedin-in mr-2"></i> LinkedIn
+            </a>
+            <a href="https://www.instagram.com/ardelliaprod/reels/" class="hard-btn bg-[#FF4B2B] text-white px-6 py-3 rounded-full flex items-center">
+                <i class="fab fa-instagram mr-2"></i> Instagram
+            </a>
+            <a href="mailto:ardelliaprod@gmail.com" class="hard-btn bg-[#C8FF4D] text-[#14140f] px-6 py-3 rounded-full flex items-center">
+                <i class="fas fa-envelope mr-2"></i> Email
+            </a>
         </div>
-    </section>
-    <!-- ### CONTACT END ### -->
 
-    <footer class="py-8 px-6 bg-[#0a0f2e] text-[#F2F2F2]">
-        <div class="max-w-6xl mx-auto text-center">
-            <p class="text-gray-500">© 2025 Ardellia Prod. All rights reserved.</p>
+        <div class="pt-6 mt-6 border-t border-white/20">
+            <p class="text-xl font-bold mt-2">Fabien Gailledrat</p>
+            <p class="text-sm opacity-70 mt-2">Ardellia Prod</p>
         </div>
-    </footer>
+    </div>
+</section>
+<!-- ### CONTACT END ### -->
+
+<footer class="py-8 px-6 bg-[#FBF7EF] border-t-2 border-[#14140f]">
+    <div class="max-w-6xl mx-auto text-center">
+        <p class="text-gray-500">© 2025 Ardellia Prod. All rights reserved.</p>
+    </div>
+</footer>
+
 
 <script>
 document.addEventListener("DOMContentLoaded", function () {
@@ -1269,3 +849,5 @@ document.addEventListener('DOMContentLoaded', function () {
 
 </body>
 </html>
+
+
