@@ -30,7 +30,7 @@
         "@type": "Organization",
         "name": "Ardellia Studio",
         "url": "https://ardellia.netlify.app",
-        "logo": "https://lh3.googleusercontent.com/d/1aawM2QW_CLa1ONqjaFKFSDtGSp_U7CTn",
+        "logo": "https://ardellia.netlify.app/images/logo.png",
         "founder": {
             "@type": "Person",
             "name": "Fabien Gailledrat"
@@ -44,9 +44,9 @@
 
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="icon" type="image/x-icon" href="https://lh3.googleusercontent.com/d/1azWHajm-d2B7yT7Vs464AliDoyginsDn">
+    <link rel="icon" type="image/png" href="images/favicon.png">
 
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Signika:wght@300;400;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Signika:wght@300;400;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500&display=swap">
     <style>
         * { box-sizing: border-box; }
 
@@ -210,17 +210,65 @@
         .dotted-line {
             border-top: 2px dashed rgba(20,20,15,0.25);
         }
+
+        /* ===== INTRO: camera viewfinder over the 3D logo ===== */
+        body.intro-on { overflow: hidden; }
+        #intro { position: fixed; inset: 0; z-index: 100; background: #000; cursor: none; color: #FBF7EF; transition: opacity .5s ease; }
+        #intro.intro-out { opacity: 0; pointer-events: none; }
+        #intro-film { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #000; }
+        #intro-enter { position: absolute; right: 12vw; bottom: 14vh; padding: 14px 30px; border: 2px solid #FBF7EF; border-radius: 999px;
+                       font-family: 'Space Grotesk', sans-serif; font-weight: 700; letter-spacing: .2em; font-size: 18px; background: rgba(0,0,0,.35); }
+        #intro-defocus { position: absolute; inset: 0; backdrop-filter: blur(16px) brightness(.7); -webkit-backdrop-filter: blur(16px) brightness(.7); }
+        #intro-pull { position: absolute; left: 0; top: 0; backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); opacity: 0; transition: opacity .25s; }
+        #intro-vf { position: absolute; left: 0; top: 0; pointer-events: none; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #fff; text-shadow: 0 0 3px #000; }
+        #intro-vf .c { position: absolute; width: 22px; height: 22px; border: 2px solid #fff; transition: border-color .2s; }
+        #intro-vf .tl { left: 0; top: 0; border-right: 0; border-bottom: 0; }  #intro-vf .tr { right: 0; top: 0; border-left: 0; border-bottom: 0; }
+        #intro-vf .bl { left: 0; bottom: 0; border-right: 0; border-top: 0; }  #intro-vf .br { right: 0; bottom: 0; border-left: 0; border-top: 0; }
+        #intro-vf .cross { position: absolute; left: 50%; top: 50%; width: 18px; height: 18px; transform: translate(-50%,-50%); }
+        #intro-vf .cross::before, #intro-vf .cross::after { content: ''; position: absolute; background: #fff; }
+        #intro-vf .cross::before { left: 8px; top: 0; width: 2px; height: 18px; } #intro-vf .cross::after { top: 8px; left: 0; height: 2px; width: 18px; }
+        #intro-vf .rec { position: absolute; left: 10px; top: 8px; }
+        #intro-vf .rec i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #FF4B2B; margin-right: 5px; animation: intro-blink 1s steps(2) infinite; }
+        #intro-vf .tc { position: absolute; right: 10px; top: 8px; }
+        #intro-vf .info { position: absolute; left: 10px; bottom: 8px; opacity: .85; }
+        #intro-vf .bat { position: absolute; right: 10px; bottom: 8px; }
+        #intro-vf .af { position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); opacity: 0; color: #C8FF4D; transition: opacity .2s; }
+        #intro-vf.locked .c { border-color: #C8FF4D; } #intro-vf.locked .af { opacity: 1; }
+        @keyframes intro-blink { 50% { opacity: 0; } }
+        #intro-flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+        #intro-skip { position: absolute; right: 18px; top: 14px; color: rgba(255,255,255,.55); font-family: 'Space Grotesk', sans-serif; font-size: 12px; letter-spacing: .15em; cursor: pointer; background: none; border: 0; }
+        #intro-hint { position: absolute; left: 0; right: 0; bottom: 16px; text-align: center; font-family: 'Space Grotesk', sans-serif; font-size: 12px; letter-spacing: .2em; color: rgba(255,255,255,.45); }
     </style>
 <base target="_self">
 </head>
 
-<body>
+<body class="intro-on">
+
+<!-- INTRO START (camera viewfinder over the 3D logo; click "ACTION ▸ ENTER" to open the site) -->
+<div id="intro" aria-label="Intro">
+  <video id="intro-film" src="ardellia-logo.mp4" autoplay muted playsinline preload="auto"></video>
+  <div id="intro-enter">ACTION ▸ ENTER</div>
+  <div id="intro-defocus"></div>
+  <div id="intro-pull"></div>
+  <div id="intro-vf">
+    <div class="c tl"></div><div class="c tr"></div><div class="c bl"></div><div class="c br"></div>
+    <div class="cross"></div>
+    <div class="rec"><i></i>REC</div><div class="tc" id="intro-tc">00:00:00:00</div>
+    <div class="info">4K · 25p · 1/50 · f2.8 · ISO 800</div>
+    <div class="af">● AF LOCK</div>
+    <div class="bat">▮▮▮▯</div>
+  </div>
+  <div id="intro-flash"></div>
+  <button id="intro-skip" type="button">SKIP INTRO ›</button>
+  <div id="intro-hint">FIND THE SHOT</div>
+</div>
+<!-- INTRO END -->
 
 <!-- NAV START -->
 <nav class="fixed w-full bg-[#FBF7EF]/95 backdrop-blur-sm z-50 border-b-2 border-[#14140f]">
   <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
    <a href="#hero" class="text-xl font-bold flex items-center">
-      <img src="https://lh3.googleusercontent.com/d/1aawM2QW_CLa1ONqjaFKFSDtGSp_U7CTn" alt="Ardellia" class="h-8" loading="lazy">
+      <img src="images/logo.png" alt="Ardellia" class="h-8" loading="lazy">
    </a>
 
     <div class="hidden md:flex space-x-3" id="desktop-nav">
@@ -291,7 +339,7 @@
       <div class="relative">
         <div class="absolute -top-4 -left-4 w-full h-full border-2 border-[#14140f] rounded-2xl"></div>
         <div class="w-64 h-64 md:w-80 md:h-80 rounded-2xl overflow-hidden border-2 border-[#14140f] relative z-10">
-          <img src="https://lh3.googleusercontent.com/d/1Y39asZ5sn0eXUgZ3Yhn-EPuL6z2CEedl" alt="Fabien Gailledrat" class="w-full h-full object-cover" loading="lazy">
+          <img src="images/portrait.webp" alt="Fabien Gailledrat" class="w-full h-full object-cover" loading="lazy">
         </div>
         <div class="absolute -bottom-6 -right-6 bg-[#FF4B2B] text-white rounded-full w-24 h-24 flex items-center justify-center text-center text-xs font-bold uppercase leading-tight rotate-12 z-20 border-2 border-[#14140f]">
           Video &amp; Post-Prod Specialist
@@ -343,7 +391,7 @@
           <div
             id="corporate-video-thumb"
             class="absolute inset-0 w-full h-full bg-cover bg-center cursor-pointer flex items-center justify-center bg-black bg-opacity-30 hover:bg-opacity-50 transition-all duration-300 rounded-lg z-10"
-            style="background-image: url('https://lh3.googleusercontent.com/d/1CX13zsNztyhib32nWdJSGOIwa0RoUwu7')">
+            style="background-image: url('images/thumb-corporate.webp')">
             <div class="play-button w-20 h-20 bg-[#C8FF4D] border-2 border-[#14140f] rounded-full flex items-center justify-center hover:scale-110 transition-transform duration-200">
               <svg class="w-10 h-10 ml-1 text-black fill-currentColor" viewBox="0 0 24 24">
                 <path d="M8 5v14l11-7z"></path>
@@ -385,7 +433,7 @@
           <div
             id="brand-video-thumb"
             class="absolute inset-0 w-full h-full bg-cover bg-center cursor-pointer flex items-center justify-center bg-black bg-opacity-30 hover:bg-opacity-50 transition-all duration-300 rounded-lg z-10"
-            style="background-image: url('https://lh3.googleusercontent.com/d/18u3jU288FM8iGrBseFV0Tt0oj-1Dzdd_')">
+            style="background-image: url('images/thumb-stories.webp')">
             <div class="play-button w-20 h-20 bg-[#C8FF4D] border-2 border-[#14140f] rounded-full flex items-center justify-center hover:scale-110 transition-transform duration-200">
               <svg class="w-10 h-10 ml-1 text-black fill-currentColor" viewBox="0 0 24 24">
                 <path d="M8 5v14l11-7z"></path>
@@ -427,7 +475,7 @@
           <div
             id="social-video-thumb"
             class="absolute inset-0 w-full h-full bg-cover bg-center cursor-pointer flex items-center justify-center bg-black bg-opacity-30 hover:bg-opacity-50 transition-all duration-300 rounded-lg z-10"
-            style="background-image: url('https://lh3.googleusercontent.com/d/1qUf_QG_549-KMC5mUJ5x9E1hT9nvbDm1')">
+            style="background-image: url('images/thumb-social.webp')">
             <div class="play-button w-20 h-20 bg-[#C8FF4D] border-2 border-[#14140f] rounded-full flex items-center justify-center hover:scale-110 transition-transform duration-200">
               <svg class="w-10 h-10 ml-1 text-black fill-currentColor" viewBox="0 0 24 24">
                 <path d="M8 5v14l11-7z"></path>
@@ -842,6 +890,91 @@ document.addEventListener('DOMContentLoaded', function () {
     el.classList.add('active');
   });
 });
+</script>
+
+
+<script>
+// ===== INTRO: camera viewfinder =====
+(function () {
+  const intro = document.getElementById('intro');
+  if (!intro) return;
+
+  function closeIntro(animate) {
+    try { sessionStorage.setItem('ardelliaIntroSeen', '1'); } catch (e) {}
+    document.body.classList.remove('intro-on');
+    if (!animate) { intro.remove(); return; }
+    intro.classList.add('intro-out');
+    setTimeout(() => intro.remove(), 550);
+  }
+
+  // No intro when arriving on a section link (#contact...), when already seen in this visit,
+  // or when the visitor asked their system for reduced motion.
+  let seen = false; try { seen = sessionStorage.getItem('ardelliaIntroSeen') === '1'; } catch (e) {}
+  if (location.hash || seen || matchMedia('(prefers-reduced-motion: reduce)').matches) { closeIntro(false); return; }
+
+  const vf = document.getElementById('intro-vf'), defocus = document.getElementById('intro-defocus');
+  const pull = document.getElementById('intro-pull'), enter = document.getElementById('intro-enter');
+  const tc = document.getElementById('intro-tc');
+  let W, H;
+  function size() { W = Math.min(380, innerWidth * .6); H = W * 9 / 16;   // 16:9 frame
+    for (const el of [vf, pull]) { el.style.width = W + 'px'; el.style.height = H + 'px'; } }
+  size(); addEventListener('resize', size);
+
+  let x = innerWidth / 2, y = innerHeight / 2, tx = x, ty = y, lastMove = 0, touched = false, locked = false, done = false;
+  function aim(e) { tx = e.clientX; ty = e.clientY; lastMove = performance.now(); touched = true; }
+  intro.addEventListener('pointermove', aim);
+  intro.addEventListener('pointerdown', aim);
+
+  // Clap sound made in the browser (no audio file)
+  function clap() {
+    try {
+      const ac = new (window.AudioContext || window.webkitAudioContext)();
+      const len = ac.sampleRate * 0.12, buf = ac.createBuffer(1, len, ac.sampleRate), d = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 6);
+      const src = ac.createBufferSource(), g = ac.createGain(); g.gain.value = 0.6;
+      src.buffer = buf; src.connect(g).connect(ac.destination); src.start();
+    } catch (e) {}
+  }
+
+  document.getElementById('intro-skip').addEventListener('click', e => { e.stopPropagation(); done = true; closeIntro(true); });
+  intro.addEventListener('click', e => {
+    const b = enter.getBoundingClientRect();
+    const onButton = e.clientX >= b.left && e.clientX <= b.right && e.clientY >= b.top && e.clientY <= b.bottom;
+    if (!locked && !onButton) return;          // a tap right on the button also works (phones)
+    done = true; clap();
+    document.getElementById('intro-flash').animate([{ opacity: 0 }, { opacity: 1, offset: .15 }, { opacity: 0 }], { duration: 450 });
+    setTimeout(() => closeIntro(true), 300);
+  });
+
+  const t0 = performance.now();
+  function frame(now) {
+    if (done) return;
+    // Phones / no mouse yet: the camera pans slowly by itself
+    if (!touched) { const s = (now - t0) / 1000;
+      tx = innerWidth * (.5 + .3 * Math.sin(s * .45)); ty = innerHeight * (.5 + .25 * Math.sin(s * .7)); }
+    x += (tx - x) * .18; y += (ty - y) * .18;    // a little camera weight
+
+    const l = x - W / 2, t = y - H / 2, r = l + W, b = t + H, vw = innerWidth, vh = innerHeight;
+    vf.style.transform = pull.style.transform = `translate(${l}px, ${t}px)`;
+    // Blur layer with a rectangular hole at the viewfinder
+    defocus.style.clipPath = `polygon(evenodd, 0 0, ${vw}px 0, ${vw}px ${vh}px, 0 ${vh}px, 0 0, ${l}px ${t}px, ${r}px ${t}px, ${r}px ${b}px, ${l}px ${b}px, ${l}px ${t}px)`;
+
+    // Focus pull: soft while moving, sharp when the camera stops
+    pull.style.opacity = (Math.hypot(tx - x, ty - y) > 4 || now - lastMove < 120) ? 1 : 0;
+
+    // Button inside the frame = AF lock (lime)
+    const e = enter.getBoundingClientRect();
+    locked = e.left > l && e.right < r && e.top > t && e.bottom < b;
+    vf.classList.toggle('locked', locked);
+    intro.style.cursor = locked ? 'pointer' : 'none';
+
+    // Running timecode at 25 fps
+    const fr = Math.floor((now - t0) / 40), p = n => String(n).padStart(2, '0');
+    tc.textContent = `${p(Math.floor(fr / 90000))}:${p(Math.floor(fr / 1500) % 60)}:${p(Math.floor(fr / 25) % 60)}:${p(fr % 25)}`;
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
 </script>
 
 
