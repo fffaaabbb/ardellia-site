@@ -882,21 +882,26 @@ document.addEventListener('DOMContentLoaded', function () {
   const box = document.getElementById('opening'), stage = document.getElementById('opening-stage'), cue = document.getElementById('opening-cue');
   const START = 0.01, END = 4.29;                 // seconds of the film at the top and at the end of the scroll
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let film = null, t = START, running = false;
+  const WEIGHT = 0.45;                            // inertia: higher = heavier, coasts longer after you stop
+  let film = null, t = START, speed = 0, last = 0, running = false;
 
   function progress() { return Math.min(1, Math.max(0, scrollY / ((box.offsetHeight - innerHeight) * 0.92))); }
   function ui() {
     document.body.classList.toggle('on-opening', scrollY < box.offsetHeight - 90);
     cue.style.opacity = scrollY > 40 ? 0 : 1;
   }
-  function tick() {
-    const target = START + (END - START) * progress();
-    t += (target - t) * 0.16;                    // a little weight, so the wheel feels smooth
-    if (Math.abs(target - t) < 0.01) t = target;
+  function tick(now) {
+    // a heavy object pulled by the scroll: slow to start, keeps going after you stop, settles without bouncing
+    const target = START + (END - START) * progress(), dt = Math.min(0.05, Math.max(0, (now - last) / 1000)), w = 1 / WEIGHT;
+    last = now;
+    const gap = t - target, k = (speed + w * gap) * dt, e = Math.exp(-w * dt);
+    t = target + (gap + k) * e; speed = (speed - w * k) * e;
+    if (Math.abs(target - t) < 0.004 && Math.abs(speed) < 0.02) { t = target; speed = 0; }
+    t = Math.min(END, Math.max(START, t));
     if (film && !film.seeking && Math.abs(film.currentTime - t) > 0.015) film.currentTime = t;
     if (t !== target || (film && Math.abs(film.currentTime - t) > 0.015)) requestAnimationFrame(tick); else running = false;
   }
-  function go() { ui(); if (!calm && !running) { running = true; requestAnimationFrame(tick); } }
+  function go() { ui(); if (!calm && !running) { running = true; last = performance.now(); requestAnimationFrame(tick); } }
 
   // Whole file in memory = smooth in both directions, on any host
   async function load(url) {
@@ -916,7 +921,7 @@ document.addEventListener('DOMContentLoaded', function () {
   if (calm) return;
   // Light version first, then the 4K one on big screens
   const big = Math.max(innerWidth, innerHeight * 16 / 9) * devicePixelRatio > 1900 && innerWidth > 800 && !(navigator.connection && navigator.connection.saveData);
-  load('ardellia-logo-light.mp4?v=2').then(() => big && load('ardellia-logo-4k.mp4?v=2')).catch(() => {});
+  load('ardellia-logo-light.mp4?v=3').then(() => big && load('ardellia-logo-4k.mp4?v=3')).catch(() => {});
 })();
 </script>
 
