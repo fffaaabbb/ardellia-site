@@ -207,6 +207,23 @@
             color: var(--paper);
         }
 
+        /* Contact form */
+        .field {
+            display: block;
+            width: 100%;
+            padding: 0.8rem 1rem;
+            font-size: 1.05rem;              /* 16px or more: iPhones don't zoom in on the field */
+            color: var(--ink);
+            background: var(--paper);
+            border: 2px solid var(--paper);
+            border-radius: 12px;
+        }
+        .field::placeholder { color: rgba(20,20,15,0.55); }
+        textarea.field { resize: vertical; min-height: 8rem; }
+        .field:focus { outline: 3px solid var(--lime); outline-offset: 2px; }
+        #contact-form button:focus-visible { outline: 3px solid var(--paper); outline-offset: 3px; }
+        #contact-form button:disabled { opacity: 0.6; cursor: default; }
+
         .dotted-line {
             border-top: 2px dashed rgba(20,20,15,0.25);
         }
@@ -294,6 +311,12 @@
       <h1 class="display text-5xl md:text-6xl mb-6">
         We make videos<br>that get <span class="italic" style="-webkit-text-stroke: 0; color: #FF4B2B;">watched.</span>
       </h1>
+      <ul class="list-disc pl-5 space-y-1 text-lg mb-8 marker:text-[#FF4B2B]">
+        <li>Professional video production with global reach.</li>
+        <li>Paris-based team. Bangkok operations.</li>
+        <li>Remote editing worldwide.</li>
+        <li>Fast turnaround, premium results.</li>
+      </ul>
 
       <div class="grid grid-cols-2 gap-4 mb-8 max-w-md">
         <div class="border-2 border-[#14140f] rounded-lg p-3 reveal reveal-delay-1">
@@ -705,11 +728,7 @@
 <!-- ### CONTACT START ### -->
 <section id="contact" class="py-16 px-6 max-w-6xl mx-auto">
     <div class="footer-cta rounded-2xl p-8 md:p-12 border-2 border-[#14140f] reveal">
-        <h2 class="display text-4xl md:text-5xl mb-6">Ready to create?</h2>
-        <p class="text-lg mb-8 max-w-2xl opacity-90">
-            Professional video production with global reach. Paris-based team. Bangkok operations.
-            Remote editing worldwide. Fast turnaround, premium results.
-        </p>
+        <h2 class="display text-4xl md:text-5xl mb-6">Let's get in touch</h2>
 
         <div class="flex flex-wrap gap-4 mb-8">
             <a href="https://www.linkedin.com/in/fabien-gailledrat/" class="hard-btn bg-[#2B59FF] text-white px-6 py-3 rounded-full flex items-center">
@@ -718,10 +737,25 @@
             <a href="https://www.instagram.com/ardelliaprod/reels/" class="hard-btn bg-[#FF4B2B] text-white px-6 py-3 rounded-full flex items-center">
                 <i class="fab fa-instagram mr-2"></i> Instagram
             </a>
-            <a href="mailto:fabien.gailledrat@gmail.com" class="hard-btn bg-[#C8FF4D] text-[#14140f] px-6 py-3 rounded-full flex items-center">
-                <i class="fas fa-envelope mr-2"></i> Email
-            </a>
         </div>
+
+        <!-- Messages are emailed by Web3Forms; access_key is the public key it sends you -->
+        <form id="contact-form" action="https://api.web3forms.com/submit" method="POST" class="max-w-2xl mb-10">
+            <input type="hidden" name="access_key" value="7791d5c8-2fba-4d71-ad7d-bd862a1c00a1">
+            <input type="hidden" name="subject" value="New message from ardellia.com">
+            <input type="hidden" name="from_name" value="ardellia.com">
+            <input type="checkbox" name="botcheck" class="hidden" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <label for="cf-message" class="block font-bold mb-2">Your message</label>
+            <textarea id="cf-message" class="field mb-5" name="message" required rows="5" placeholder="Hi Fab, I need a video"></textarea>
+            <label for="cf-email" class="block font-bold mb-2">Your email</label>
+            <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+                <input id="cf-email" class="field sm:flex-1 min-w-0" type="email" name="email" required autocomplete="email" placeholder="name@company.com">
+                <button type="submit" class="hard-btn bg-[#C8FF4D] text-[#14140f] px-8 py-3 rounded-full font-bold flex items-center self-start sm:self-auto">
+                    <i class="fas fa-paper-plane mr-2"></i> <span>Send</span>
+                </button>
+            </div>
+            <p id="cf-status" class="mt-4 font-bold" role="status" aria-live="polite"></p>
+        </form>
 
         <div class="pt-6 mt-6 border-t border-white/20">
             <p class="text-xl font-bold mt-2">Fabien Gailledrat</p>
@@ -874,6 +908,27 @@ document.addEventListener('DOMContentLoaded', function () {
     el.classList.add('active');
   });
 });
+</script>
+
+<script>
+// ===== CONTACT FORM: sends without leaving the page =====
+(function () {
+  const form = document.getElementById('contact-form'), btn = form.querySelector('button'), label = btn.querySelector('span'), status = document.getElementById('cf-status');
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    btn.disabled = true; label.textContent = 'Sending…'; status.textContent = '';
+    try {
+      const r = await fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) });
+      const d = await r.json();
+      if (!r.ok || !d.success) throw 0;
+      form.reset();
+      status.textContent = 'Message sent. Thank you, I\'ll get back to you soon.';
+    } catch (err) {
+      status.textContent = 'Your message was not sent. Please try again, or contact me on LinkedIn.';   // the text stays in the fields
+    }
+    btn.disabled = false; label.textContent = 'Send';
+  });
+})();
 </script>
 
 <script>
