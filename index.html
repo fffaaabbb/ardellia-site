@@ -109,7 +109,7 @@
             border: 2px solid var(--ink);
             transition: all 0.25s ease;
         }
-        nav a.chip:hover {
+        nav a.chip:hover, nav a.chip.active {
             background: var(--ink);
             color: var(--paper);
         }
@@ -246,6 +246,7 @@
             #opening .stage::after { content: ''; position: absolute; left: 0; right: 0; top: calc(50% - 28.2vw); height: 56.4vw; pointer-events: none;
                 background: linear-gradient(#000, transparent 22%, transparent 78%, #000); }
         }
+        html.touch #opening { height: 100vh; height: 100svh; }   /* touchscreens: one swipe plays the film */
         @media (prefers-reduced-motion: reduce) {
             #opening { height: 100vh; }
             #opening .stage { background-image: url('images/logo-end.jpg?v=2'); }
@@ -257,7 +258,11 @@
 
 <body>
 
-<!-- OPENING START (3D logo driven by the scroll) -->
+<!-- OPENING START (3D logo) -->
+<script>
+// Touchscreen devices (phones, tablets); ?touch=1 shows that version on a computer
+if (matchMedia('(hover: none) and (pointer: coarse)').matches || /[?&]touch=1/.test(location.search)) document.documentElement.classList.add('touch');
+</script>
 <div id="opening">
   <div class="stage" id="opening-stage" role="img" aria-label="Ardellia">
     <div class="cue" id="opening-cue">Scroll ↓</div>
@@ -278,7 +283,7 @@
       <a href="#linkedin" class="chip px-4 py-1.5 rounded-full text-sm">LinkedIn</a>
       <a href="#instagram" class="chip px-4 py-1.5 rounded-full text-sm">Instagram</a>
       <a href="#values" class="chip px-4 py-1.5 rounded-full text-sm">Approach</a>
-      <a href="#contact" class="chip px-4 py-1.5 rounded-full text-sm bg-[#14140f] text-[#FBF7EF] bg-[#14140f]">Contact</a>
+      <a href="#contact" class="chip px-4 py-1.5 rounded-full text-sm">Contact</a>
     </div>
 
     <button id="mobile-toggle" class="md:hidden focus:outline-none">
@@ -309,7 +314,7 @@
     <div class="md:w-1/2 order-2 md:order-1 reveal">
       <p class="uppercase text-sm tracking-widest text-[#FF4B2B] font-bold mb-3">Video Production Studio</p>
       <h1 class="display text-5xl md:text-6xl mb-6">
-        We make videos<br>that get <span class="italic" style="-webkit-text-stroke: 0; color: #FF4B2B;">watched.</span>
+        I make videos<br>people <span class="italic" style="-webkit-text-stroke: 0; color: #FF4B2B;">remember.</span>
       </h1>
       <ul class="list-disc pl-5 space-y-1 text-lg mb-8 marker:text-[#FF4B2B]">
         <li>Professional video production with global reach.</li>
@@ -526,7 +531,7 @@
     
     <div class="tilt-card bg-white border-2 border-[#14140f] rounded-2xl p-5 reveal reveal-delay-1">
       <div class="rounded-lg overflow-hidden mb-4 border border-gray-200">
-        <iframe src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7401616926050840576?compact=1"
+        <iframe data-src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7401616926050840576?compact=1"
                 height="300" width="504" frameborder="0" allowfullscreen=""
                 title="Credit Agricole CIB recruitment campaign"
                 class="w-full border-0" style="height: 300px;"></iframe>
@@ -536,7 +541,7 @@
 
     <div class="tilt-card bg-white border-2 border-[#14140f] rounded-2xl p-5 reveal reveal-delay-2">
       <div class="rounded-lg overflow-hidden mb-4 border border-gray-200">
-        <iframe src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7303807731931533314?compact=1"
+        <iframe data-src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7303807731931533314?compact=1"
                 height="300" width="504" frameborder="0" allowfullscreen=""
                 title="Credit Agricole Payment Services – Women in Tech"
                 class="w-full border-0" style="height: 300px;"></iframe>
@@ -546,7 +551,7 @@
 
     <div class="tilt-card bg-white border-2 border-[#14140f] rounded-2xl p-5 reveal reveal-delay-3">
       <div class="rounded-lg overflow-hidden mb-4 border border-gray-200">
-        <iframe src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7344323980805193729?compact=1"
+        <iframe data-src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7344323980805193729?compact=1"
                 height="300" width="504" frameborder="0" allowfullscreen=""
                 title="Fluides Service – internal FAT with customer"
                 class="w-full border-0" style="height: 300px;"></iframe>
@@ -556,7 +561,7 @@
 
     <div class="tilt-card bg-white border-2 border-[#14140f] rounded-2xl p-5 reveal reveal-delay-1">
       <div class="rounded-lg overflow-hidden mb-4 border border-gray-200">
-        <iframe src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7104371375737331712?compact=1"
+        <iframe data-src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7104371375737331712?compact=1"
                 height="300" width="504" frameborder="0" allowfullscreen=""
                 title="Credit Agricole CIB – HR alternance campaign"
                 class="w-full border-0" style="height: 300px;"></iframe>
@@ -566,7 +571,7 @@
 
     <div class="tilt-card bg-white border-2 border-[#14140f] rounded-2xl p-5 reveal reveal-delay-2">
       <div class="rounded-lg overflow-hidden mb-4 border border-gray-200">
-        <iframe src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7376538290742784001?compact=1"
+        <iframe data-src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7376538290742784001?compact=1"
                 height="300" width="504" frameborder="0" allowfullscreen=""
                 title="Orano & CEA – innovation highlight"
                 class="w-full border-0" style="height: 300px;"></iframe>
@@ -576,7 +581,7 @@
 
     <div class="tilt-card bg-white border-2 border-[#14140f] rounded-2xl p-5 reveal reveal-delay-3">
       <div class="rounded-lg overflow-hidden mb-4 border border-gray-200">
-        <iframe src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7243828327067648000?compact=1"
+        <iframe data-src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7243828327067648000?compact=1"
                 height="300" width="504" frameborder="0" allowfullscreen=""
                 title="Interview & tutorial – Fabien Gailledrat"
                 class="w-full border-0" style="height: 300px;"></iframe>
@@ -671,7 +676,6 @@
     </div>
 
   </div>
-  <script async src="https://www.instagram.com/embed.js"></script>
 
   <div class="text-center mt-10 reveal">
     <p class="text-lg">
@@ -911,6 +915,34 @@ document.addEventListener('DOMContentLoaded', function () {
 </script>
 
 <script>
+// ===== LINKEDIN AND INSTAGRAM POSTS: loaded only when the visitor gets close =====
+(function () {
+  function near(id, load) {
+    const o = new IntersectionObserver((e) => { if (e.some(x => x.isIntersecting)) { o.disconnect(); load(); } }, { rootMargin: '900px 0px' });
+    o.observe(document.getElementById(id));
+  }
+  near('linkedin', () => document.querySelectorAll('#linkedin iframe[data-src]').forEach(f => { f.src = f.dataset.src; }));
+  near('instagram', () => { const s = document.createElement('script'); s.async = true; s.src = 'https://www.instagram.com/embed.js'; document.body.append(s); });
+})();
+</script>
+
+<script>
+// ===== TOP MENU: the button of the section on screen turns black =====
+(function () {
+  const chips = [...document.querySelectorAll('#desktop-nav a')], parts = chips.map(a => document.querySelector(a.getAttribute('href')));
+  function mark() {
+    let now = 0;
+    parts.forEach((p, i) => { if (p.getBoundingClientRect().top <= innerHeight * 0.4) now = i; });
+    if (scrollY + innerHeight >= document.documentElement.scrollHeight - 4) now = parts.length - 1;   // bottom of the page
+    chips.forEach((a, i) => { a.classList.toggle('active', i === now); if (i === now) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  }
+  addEventListener('scroll', mark, { passive: true });
+  addEventListener('resize', mark);
+  mark();
+})();
+</script>
+
+<script>
 // ===== CONTACT FORM: sends without leaving the page =====
 (function () {
   const form = document.getElementById('contact-form'), btn = form.querySelector('button'), label = btn.querySelector('span'), status = document.getElementById('cf-status');
@@ -932,31 +964,83 @@ document.addEventListener('DOMContentLoaded', function () {
 </script>
 
 <script>
-// ===== OPENING: the 3D logo follows the scroll =====
+// ===== OPENING: the 3D logo =====
+// Computers: the scroll turns the logo; once it is formed it finishes by itself, at normal speed.
+// Touchscreens: one swipe plays the whole film, then the page glides to the first section.
 (function () {
   const box = document.getElementById('opening'), stage = document.getElementById('opening-stage'), cue = document.getElementById('opening-cue');
-  const START = 0.01, END = 4.29;                 // seconds of the film at the top and at the end of the scroll
-  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const START = 0.01, END = 4.29;                 // seconds of the film
+  const FORMED = 2.6;                             // the word is complete: from here the film finishes by itself
   const WEIGHT = 0.45;                            // inertia: higher = heavier, coasts longer after you stop
-  let film = null, t = START, speed = 0, last = 0, running = false;
+  const SWIPE_SPEED = 1.3;                        // speed of the film after a swipe
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const touch = document.documentElement.classList.contains('touch');
+  let film = null, t = START, speed = 0, last = 0, running = false, finishing = false, done = false;
 
-  function progress() { return Math.min(1, Math.max(0, scrollY / ((box.offsetHeight - innerHeight) * 0.92))); }
+  function progress() { return Math.min(1, Math.max(0, scrollY / (box.offsetHeight - innerHeight))); }
   function ui() {
     document.body.classList.toggle('on-opening', scrollY < box.offsetHeight - 90);
-    cue.style.opacity = scrollY > 40 ? 0 : 1;
+    cue.style.opacity = done || (!playing && scrollY <= 40) ? 1 : 0;
   }
+
+  // ---------- computers
   function tick(now) {
-    // a heavy object pulled by the scroll: slow to start, keeps going after you stop, settles without bouncing
-    const target = START + (END - START) * progress(), dt = Math.min(0.05, Math.max(0, (now - last) / 1000)), w = 1 / WEIGHT;
+    const dt = Math.min(0.05, Math.max(0, (now - last) / 1000)), p = progress();
     last = now;
-    const gap = t - target, k = (speed + w * gap) * dt, e = Math.exp(-w * dt);
-    t = target + (gap + k) * e; speed = (speed - w * k) * e;
-    if (Math.abs(target - t) < 0.004 && Math.abs(speed) < 0.02) { t = target; speed = 0; }
-    t = Math.min(END, Math.max(START, t));
+    if (p >= 0.7) finishing = true; else if (p < 0.62) finishing = false;
+    const target = finishing ? END : START + (FORMED - START) * p / 0.7;
+    if (finishing) {
+      speed += (Math.max(1, (END - t) / 1.2) - speed) * (1 - Math.exp(-dt / 0.25));
+      t = Math.min(END, t + speed * dt);
+      if (t === END) speed = 0;
+    } else {
+      // a heavy object pulled by the scroll: slow to start, keeps going after you stop, settles without bouncing
+      const w = 1 / WEIGHT, gap = t - target, before = Math.abs(speed), k = (speed + w * gap) * dt, e = Math.exp(-w * dt);
+      let next = target + (gap + k) * e; speed = (speed - w * k) * e;
+      // never crawl at the end of the movement: below 10 frames a second you would see each frame
+      if (Math.abs(speed) <= before && Math.abs(next - t) < 0.4 * dt) next = t + Math.sign(target - t) * Math.min(Math.abs(target - t), 0.4 * dt);
+      t = Math.min(END, Math.max(START, next));
+      if (Math.abs(target - t) < 0.004) { t = target; speed = 0; }
+    }
     if (film && !film.seeking && Math.abs(film.currentTime - t) > 0.015) film.currentTime = t;
+    done = t >= END - 0.02; ui();
     if (t !== target || (film && Math.abs(film.currentTime - t) > 0.015)) requestAnimationFrame(tick); else running = false;
   }
-  function go() { ui(); if (!calm && !running) { running = true; last = performance.now(); requestAnimationFrame(tick); } }
+  function go() { ui(); if (!calm && !touch && !running) { running = true; last = performance.now(); requestAnimationFrame(tick); } }
+
+  // ---------- touchscreens
+  let playing = false, wanted = false, y0 = null, startedNow = false;
+  const waiting = () => !calm && !done && scrollY < 10;          // the logo has not been played yet
+  function toHero() {
+    playing = wanted = false; done = true; ui();
+    scrollTo({ top: box.offsetHeight, behavior: 'smooth' });
+  }
+  function play() {
+    if (playing || done) return;
+    playing = wanted = true; ui();
+    const run = () => {
+      if (!wanted) return;
+      film.playbackRate = SWIPE_SPEED;
+      film.onended = () => setTimeout(() => wanted && toHero(), 250);
+      film.play().catch(() => {});
+      setTimeout(() => { if (wanted && film.paused && !film.ended) toHero(); }, 1200);   // film refused (battery saver): move on
+    };
+    if (film) run(); else { const s = Date.now(), w = setInterval(() => { if (film || Date.now() - s > 4000) { clearInterval(w); film ? run() : toHero(); } }, 60); }
+  }
+  if (touch && !calm) {
+    stage.addEventListener('touchstart', (e) => { y0 = e.touches.length === 1 ? e.touches[0].clientY : null; startedNow = false; }, { passive: true });
+    stage.addEventListener('touchmove', (e) => {
+      if (y0 === null || !(playing || waiting())) return;
+      const up = y0 - e.touches[0].clientY;
+      if ((up > 0 || playing) && e.cancelable) e.preventDefault();
+      if (up > 12 && !playing) { startedNow = true; play(); }
+      else if (up > 40 && playing && !startedNow) { film && film.pause(); toHero(); y0 = null; }   // a second swipe skips the film
+    }, { passive: false });
+    // iPhones allow play() for sure once the finger is lifted
+    stage.addEventListener('touchend', () => { if (playing && film && film.paused && !film.ended) film.play().catch(() => {}); });
+    stage.addEventListener('wheel', (e) => { if (playing || (waiting() && e.deltaY > 0)) { e.preventDefault(); play(); } }, { passive: false });
+    cue.addEventListener('click', () => done ? toHero() : play());
+  }
 
   // Whole file in memory = smooth in both directions, on any host
   async function load(url) {
@@ -966,7 +1050,7 @@ document.addEventListener('DOMContentLoaded', function () {
     await new Promise((ok, no) => { v.onloadeddata = ok; v.onerror = no; v.load(); });
     try { await v.play(); v.pause(); } catch (e) {}   // iPhones only draw frames once the film has been started
     v.currentTime = t; await new Promise(ok => { v.onseeked = ok; setTimeout(ok, 600); });
-    const old = film; stage.insertBefore(v, cue); film = v; if (old) setTimeout(() => old.remove(), 200);
+    stage.insertBefore(v, cue); film = v;
     go();
   }
 
@@ -974,9 +1058,8 @@ document.addEventListener('DOMContentLoaded', function () {
   addEventListener('resize', go);
   ui();
   if (calm) return;
-  // Light version first, then the 4K one on big screens
-  const big = Math.max(innerWidth, innerHeight * 16 / 9) * devicePixelRatio > 1900 && innerWidth > 800 && !(navigator.connection && navigator.connection.saveData);
-  load('ardellia-logo-light.mp4?v=3').then(() => big && load('ardellia-logo-4k.mp4?v=3')).catch(() => {});
+  const wide = Math.max(innerWidth, innerHeight) > 950;
+  load(wide ? 'ardellia-logo-2560.mp4' : 'ardellia-logo-phone.mp4').catch(() => {});
 })();
 </script>
 
